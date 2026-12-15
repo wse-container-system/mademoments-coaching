@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Made Moments Coaching</title>
+<meta name="description" content="Made Moments cycling coaching: intake, assessment, structured training plans, ride uploads and coach feedback.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f1e7,#0d0c0a);--sf:light-dark(#fffdf9,#1a1815);--sand:light-dark(#efe4d2,#26221c);
+--ink:light-dark(#252525,#f7f1e7);--mute:light-dark(#5f5a52,#b9b0a2);--line:light-dark(#e3d7c3,#36302a);
+--gold:#c9a227;--gt:light-dark(#7a600f,#e0bd4c);--blk:light-dark(#1f1f1f,#000);--on:light-dark(#fff,#fff);
+--z1:light-dark(#e6dcc9,#3a352c);--z2:light-dark(#dcc68c,#6e5f33);--z3:#c9a227;--z4:light-dark(#9c7c17,#e0bd4c);--z5:light-dark(#5e4b12,#f0d88a);--z6:light-dark(#2f2a20,#fff3cf);--z7:light-dark(#000,#fff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(26px,3.4vw,34px)}h3{font-size:22px}
+p{margin:.4em 0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+header{background:var(--blk);color:#f7f1e7;position:sticky;top:0;z-index:5}
+.bar{display:flex;align-items:center;gap:14px;min-height:64px;flex-wrap:wrap;padding-block:8px}
+.logo{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;margin-right:auto}
+.logo b{font:600 22px/1 "Cormorant Garamond",serif;letter-spacing:.08em}
+.logo small{display:block;font-size:13px;color:#c9a227;letter-spacing:.02em}
+.seg{display:flex;background:#2b2925;border-radius:999px;padding:3px}
+.seg button{border:0;background:none;color:#e9e1d2;border-radius:999px;padding:0 16px;min-height:38px;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--gold);color:#1f1f1f;font-weight:600}
+nav.steps{display:flex;gap:4px;overflow-x:auto;padding-bottom:10px}
+nav.steps a{flex:none;color:#d8cfbf;text-decoration:none;padding:8px 14px;border-radius:999px;font-size:14px;display:flex;gap:8px;align-items:center;min-height:40px}
+nav.steps a i{font-style:normal;width:22px;height:22px;border-radius:50%;border:1px solid #6d665a;display:grid;place-items:center;font-size:12px}
+nav.steps a.ok i{background:#c9a227;border-color:#c9a227;color:#1f1f1f}
+nav.steps a[aria-current=page]{background:#f7f1e7;color:#1f1f1f}
+nav.steps a[aria-current=page] i{border-color:#1f1f1f}
+main{padding-block:clamp(20px,3vw,40px) 64px}
+section[hidden]{display:none}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.4vw,24px)}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.head p{color:var(--mute);max-width:60ch}
+.btn{border:1px solid var(--ink);background:none;border-radius:999px;padding:0 20px;min-height:44px;font-weight:500;display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:inherit}
+.btn.pri{background:var(--blk);color:#f7f1e7;border-color:var(--blk)}
+:root[data-theme=dark] .btn.pri{background:var(--gold);color:#1f1f1f;border-color:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.pri{background:var(--gold);color:#1f1f1f;border-color:var(--gold)}}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#1f1f1f}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.note{font-size:13px;color:var(--mute)}
+.pill{display:inline-block;font-size:13px;padding:2px 10px;border-radius:999px;background:var(--sand);white-space:nowrap}
+.pill.warn{background:var(--blk);color:#f7f1e7}
+.pill.ok{background:var(--gold);color:#1f1f1f}
+.big{font:600 clamp(36px,5vw,52px)/1 "Cormorant Garamond",serif;font-variant-numeric:lining-nums}
+.lbl{font-size:13px;color:var(--mute)}
+.gt{color:var(--gt)}
+/* form */
+.prog{height:6px;background:var(--sand);border-radius:9px;overflow:hidden;margin:14px 0 24px}
+.prog span{display:block;height:100%;background:var(--gold);transition:width .3s}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+fieldset .full{grid-column:1/-1}
+label.f{display:grid;gap:6px;font-size:14px;font-weight:500}
+label.f span{font-weight:400;color:var(--mute);font-size:13px}
+input,select,textarea{font-size:16px;background:var(--bg);border:1px solid var(--line);border-color:light-dark(#d9cbb2,#4a4236);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+textarea{min-height:88px;resize:vertical}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.days label{display:grid;gap:4px;text-align:center;font-size:13px}
+.days select{padding:8px 2px;text-align:center}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{border:1px solid light-dark(#d9cbb2,#4a4236);background:none;border-radius:999px;min-height:40px;padding:0 14px;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--blk);color:#f7f1e7;border-color:var(--blk)}
+:root[data-theme=dark] .chips button[aria-pressed=true]{background:var(--gold);color:#1f1f1f}
+/* zones */
+.zt{width:100%;border-collapse:collapse;font-size:15px}
+.zt td,.zt th{padding:8px 6px;border-bottom:1px solid var(--line);border-color:light-dark(#eadfcc,#2e2922);text-align:left}
+.zt th{font-weight:500;color:var(--mute);font-size:13px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+ul.l{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:10px}
+ul.l li{padding-left:22px;position:relative}
+ul.l li::before{content:"";position:absolute;left:2px;top:.55em;width:9px;height:9px;border-radius:50%;background:var(--gold)}
+ul.l.imp li::before{background:none;border:2px solid var(--ink)}
+.meter{height:10px;background:var(--sand);border-radius:9px;overflow:hidden}
+.meter span{display:block;height:100%;background:var(--gold)}
+/* plan */
+.hero{background:light-dark(#1f1f1f,#1d1a16);border:1px solid light-dark(#1f1f1f,#3a3328);color:#f7f1e7;border-radius:20px;padding:clamp(18px,3vw,32px);display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:end}
+.hero .lbl{color:#c9b991}
+.prof{display:flex;align-items:flex-end;height:clamp(120px,18vw,190px);gap:1px;border-bottom:1px solid currentColor}
+.prof div{border-radius:3px 3px 0 0}
+.hero .prof{--z1:#4a453b;--z2:#8c7a45;--z5:#f0d88a;--z6:#fff3cf;--z7:#fff;--z4:#e0bd4c}
+.phases{display:flex;gap:3px;margin:10px 0 4px}
+.phases div{height:34px;border-radius:6px;display:grid;place-items:center;font-size:13px;color:#1f1f1f;overflow:hidden;white-space:nowrap}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.day{border:1px solid var(--line);border-color:light-dark(#e3d7c3,#2e2922);background:var(--sf);border-radius:14px;padding:10px;text-align:left;display:grid;gap:6px;align-content:start;min-height:150px}
+.day[aria-pressed=true]{outline:2px solid var(--gold);outline-offset:-1px}
+.day .d{font-size:13px;color:var(--mute)}
+.day .n{font-weight:600;font-size:14px;line-height:1.25}
+.day .prof{height:38px;border:0}
+.day .m{font-size:13px;color:var(--mute)}
+.day.today .d{color:var(--gt);font-weight:600}
+.day.rest{background:transparent}
+.tick{font-size:13px;font-weight:600;color:var(--gt)}
+.miss{font-size:13px;color:var(--mute);text-decoration:line-through}
+@media(max-width:760px){.wk{grid-template-columns:minmax(0,1fr)}.day{min-height:0;grid-template-columns:70px minmax(0,1fr) 90px;align-items:center}.day .prof{grid-column:2/4}}
+.segs{display:grid;gap:6px;margin-top:10px}
+.segs div{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+/* review */
+.bars{display:grid;gap:10px}
+.br{display:grid;grid-template-columns:70px minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:14px}
+.br .t{position:relative;height:22px;background:var(--sand);border-radius:6px}
+.br .t span{position:absolute;inset:0 auto 0 0;border-radius:6px}
+.br .t .p{background:transparent;border:2px dashed light-dark(#a99a7d,#6e6250)}
+.br .t .a{background:var(--gold);height:14px;top:4px}
+.pc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:end;height:200px}
+.pc div{display:grid;gap:4px;align-items:end;height:100%;grid-template-rows:1fr auto auto}
+.pc .c{display:flex;gap:3px;align-items:flex-end;height:100%}
+.pc .c span{flex:1;border-radius:4px 4px 0 0}
+.pc b{font-size:14px;text-align:center}.pc small{font-size:13px;color:var(--mute);text-align:center}
+.msg{background:var(--sand);border-radius:14px;padding:16px;border-left:4px solid var(--gold)}
+/* connect */
+.app{display:grid;gap:10px;align-content:start}
+.app .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--blk);color:#c9a227;font:700 20px "Cormorant Garamond",serif}
+.tg{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);border-color:light-dark(#eadfcc,#2e2922)}
+.sw2{appearance:none;width:52px;min-height:30px;height:30px;border-radius:99px;background:var(--sand);position:relative;padding:0;border:1px solid light-dark(#d9cbb2,#4a4236);flex:none}
+.sw2::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--ink);transition:left .2s}
+.sw2:checked{background:var(--gold)}.sw2:checked::after{left:25px;background:#1f1f1f}
+/* coach */
+.kpi .big{margin-top:6px}
+table.r{width:100%;border-collapse:collapse;font-size:15px}
+table.r th{font-weight:500;color:var(--mute);font-size:13px;text-align:left;padding:8px;border-bottom:1px solid light-dark(#d9cbb2,#4a4236)}
+table.r td{padding:10px 8px;border-bottom:1px solid light-dark(#eadfcc,#2e2922)}
+table.r tbody tr{cursor:pointer}
+table.r tbody tr:hover,table.r tbody tr[aria-selected=true]{background:var(--sand)}
+.coachgrid{display:grid;gap:16px;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start}
+@media(max-width:980px){.coachgrid{grid-template-columns:minmax(0,1fr)}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--blk);color:#f7f1e7;padding:12px 20px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:9}
+.toast.on{opacity:1}
+input[type=range]{padding:0;accent-color:#c9a227;border:0;background:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="bar">
+   <a class="logo" href="#plan" aria-label="Made Moments Coaching home">
+    <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 31A16 16 0 1 1 33 29" fill="none" stroke="#c9a227" stroke-width="1.4"/><text x="20" y="27" text-anchor="middle" font-family="Cormorant Garamond,serif" font-weight="700" font-size="20" fill="#f7f1e7">M</text><line x1="13" y1="34" x2="28" y2="8" stroke="#f7f1e7" stroke-width="1"/><path d="M33.6 24.6c-.3-1-1.3-1.8-2.4-1.8-1 0-1.8.5-2.2 1.3-.4-.8-1.3-1.3-2.2-1.3-1.2 0-2.3.8-2.5 2-.5 3 2.8 5.3 4.7 6.7 1.8-1.3 5.5-3.9 4.6-6.9z" transform="translate(4 -4) scale(.62)" fill="#c9a227"/></svg>
+    <span><b>MADE MOMENTS</b><small>Cycling coaching</small></span>
+   </a>
+   <button id="signOut" class="btn" style="border-color:#6d665a;color:#e9e1d2;min-height:38px" hidden>Sign out</button>
+   <div class="seg" role="group" aria-label="View as">
+    <button id="asClient" aria-pressed="true">Rider</button>
+    <button id="asCoach" aria-pressed="false">Coach</button>
+   </div>
+  </div>
+  <nav class="steps" id="steps" aria-label="Rider journey"></nav>
+ </div>
+</header>
+
+<main class="wrap">
+<p id="banner" class="msg" hidden style="margin:0 0 16px;padding:10px 14px;font-size:14px"></p>
+<section id="v-login" hidden><div class="card" style="max-width:520px;margin:6vh auto;padding:clamp(24px,4vw,40px)">
+ <h1>Welcome to Made Moments Coaching</h1>
+ <p class="note" style="margin:10px 0 20px">Sign in with your email. We send you a link, no password needed.</p>
+ <form id="loginForm" class="grid" style="gap:12px"><label class="f">Email<input id="loginEmail" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+ <button id="loginBtn" class="btn pri" style="justify-content:center">Email me a sign-in link</button></form>
+ <p id="loginMsg" role="status" style="margin-top:14px"></p>
+ <p class="note" style="margin-top:18px">Just looking? <button id="demoBtn" type="button" class="btn" style="min-height:36px;padding:0 12px">See a sample rider</button></p>
+</div></section>
+<section id="v-loading"><div class="card" style="text-align:center;padding:48px 16px"><h2>Loading your coaching space</h2><p class="note">Fetching your plan and rides…</p></div></section>
+
+<section id="v-intake" hidden>
+ <div class="head"><div><h1>Tell us about you and your riding</h1><p>Seven short steps, about 6 minutes. Your coach uses this to set your zones and build your plan. You can come back and change answers any time.</p></div></div>
+ <div class="card">
+  <div class="row" style="justify-content:space-between"><h2 id="stepTitle">About you</h2><span class="lbl" id="stepNo"></span></div>
+  <div class="prog"><span id="progBar"></span></div>
+  <form id="intakeForm" novalidate>
+   <fieldset data-step="About you">
+    <label class="f">Full name<input id="i-name" data-k="name" autocomplete="name"></label>
+    <label class="f">Email<input id="i-email" data-k="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+    <label class="f">Age<input id="i-age" data-k="age" type="number" min="12" max="90"></label>
+    <label class="f">Sex<select id="i-sex" data-k="sex"><option>Female</option><option>Male</option><option>Prefer not to say</option></select></label>
+    <label class="f">Weight (kg)<input id="i-weight" data-k="weight" type="number" step="0.5"></label>
+    <label class="f">Height (cm)<input id="i-height" data-k="height" type="number"></label>
+   </fieldset>
+   <fieldset data-step="Your goal" hidden>
+    <label class="f">Main goal<select id="i-goal" data-k="goal"><option>Gran fondo</option><option>Climbing event</option><option>Road race / crit</option><option>Time trial</option><option>Ultra / bikepacking</option><option>General fitness</option></select></label>
+    <label class="f">Event or target name<input id="i-event" data-k="event"></label>
+    <label class="f">Event or target date<input id="i-date" data-k="date" type="date"></label>
+    <label class="f">What does success look like?<select id="i-priority" data-k="priority"><option>Finish strong</option><option>Personal best time</option><option>Podium / placing</option><option>Enjoy it and stay healthy</option></select></label>
+   </fieldset>
+   <fieldset data-step="Riding history" hidden>
+    <label class="f">Years cycling regularly<input id="i-years" data-k="years" type="number" min="0"></label>
+    <label class="f">Hours per week now<span>Average over the last 6 weeks</span><input id="i-current" data-k="current" type="number" step="0.5"></label>
+    <label class="f">Longest ride in the last 2 months (km)<input id="i-longest" data-k="longest" type="number"></label>
+   </fieldset>
+   <fieldset data-step="Fitness data" hidden>
+    <label class="f">FTP (watts)<span>Leave your best estimate if not tested</span><input id="i-ftp" data-k="ftp" type="number"></label>
+    <label class="f">How was FTP measured?<select id="i-ftpTested" data-k="ftpTested"><option>Yes, ramp test in the last 6 weeks</option><option>Yes, 20 minute test in the last 6 weeks</option><option>Estimated by my app</option><option>Not tested, my guess</option></select></label>
+    <label class="f">Max heart rate (bpm)<input id="i-maxhr" data-k="maxhr" type="number"></label>
+    <label class="f">Resting heart rate (bpm)<input id="i-resthr" data-k="resthr" type="number"></label>
+   </fieldset>
+   <fieldset data-step="Availability" hidden>
+    <div class="full"><div class="f" style="font-size:14px;font-weight:500;margin-bottom:8px">Hours you can ride each day</div><div class="days" id="daysIn"></div></div>
+    <label class="f">Average sleep (hours)<input id="i-sleep" data-k="sleep" type="number" step="0.5"></label>
+    <label class="f">Life and work stress<select id="i-stress" data-k="stress"><option>Low</option><option>Moderate</option><option>High</option></select></label>
+   </fieldset>
+   <fieldset data-step="Equipment" hidden>
+    <label class="f">Main bike<select id="i-bike" data-k="bike"><option>Road bike</option><option>Gravel bike</option><option>TT / triathlon bike</option><option>Mountain bike</option></select></label>
+    <label class="f">Indoor trainer<select id="i-indoor" data-k="indoor"><option>Yes, smart trainer</option><option>Yes, basic trainer</option><option>No</option></select></label>
+    <label class="f">Power meter<select id="i-pm" data-k="pm"><option>Yes</option><option>No</option></select></label>
+    <label class="f">Heart rate monitor<select id="i-hrm" data-k="hrm"><option>Yes</option><option>No</option></select></label>
+   </fieldset>
+   <fieldset data-step="Health" hidden>
+    <label class="f full">Injuries, pain or conditions your coach should know<textarea id="i-injury" data-k="injury"></textarea></label>
+    <label class="f">Cleared by a doctor for hard exercise?<select id="i-clear" data-k="clear"><option>Yes</option><option>Not sure</option><option>No</option></select></label>
+    <label class="f full">Anything else? Group rides, preferences, travel<textarea id="i-notes" data-k="notes"></textarea></label>
+   </fieldset>
+   <div class="row" style="justify-content:space-between;margin-top:28px">
+    <button type="button" class="btn" id="back">Back</button>
+    <button type="button" class="btn pri" id="next">Next</button>
+   </div>
+  </form>
+ </div>
+ <p class="note" id="intakeNote"></p>
+</section>
+
+<section id="v-assessment" hidden></section>
+<section id="v-plan" hidden></section>
+<section id="v-review" hidden></section>
+<section id="v-connect" hidden></section>
+<section id="v-coach" hidden></section>
+
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const today=new Date();today.setHours(0,0,0,0);
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const parse=s=>{const m=String(s||'').match(/^(\d{4})-(\d\d)-(\d\d)/);return m?new Date(+m[1],m[2]-1,+m[3]):null};
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const monday=d=>addDays(d,-((d.getDay()+6)%7));
+const fmt=d=>d.toLocaleDateString(undefined,{day:'numeric',month:'short'});
+const hm=m=>{m=Math.round(m);const h=Math.floor(m/60),r=m%60;return h?`${h}h${r?' '+String(r).padStart(2,'0'):''}`:`${r} min`};
+const TODAY=ymd(today);
+const DEMO_START=addDays(monday(today),-21);
+
+const blankIntake=()=>({name:'',email:'',age:'',sex:'Female',weight:'',height:'',goal:'Gran fondo',event:'',date:ymd(addDays(today,84)),priority:'Finish strong',years:'',current:'',longest:'',ftp:'',ftpTested:'Not tested, my guess',maxhr:'',resthr:'',days:[1,1,0,1,0,2.5,2],sleep:7,stress:'Moderate',bike:'Road bike',indoor:'No',pm:'No',hrm:'Yes',injury:'',clear:'Yes',notes:''});
+const sampleIntake=()=>({name:'Lina Haddad',email:'',age:34,sex:'Female',weight:61,height:168,goal:'Gran fondo',event:'Desert Gran Fondo 120 km',date:ymd(addDays(today,68)),priority:'Finish strong',years:3,current:6,longest:90,ftp:205,ftpTested:'Yes, ramp test in the last 6 weeks',maxhr:186,resthr:52,days:[1,1.5,0,1,0,3.5,2],sleep:6.5,stress:'Moderate',bike:'Road bike',indoor:'Yes, smart trainer',pm:'Yes',hrm:'Yes',injury:'Mild left knee pain after rides over 3 hours',clear:'Yes',notes:'Prefers indoor intervals on weekdays, group ride on Saturday.'});
+const defaults=()=>({demo:{intake:sampleIntake(),submitted:true,planStart:ymd(DEMO_START),done:null,rides:[],conn:{strava:true},auto:true,push:true},demoCoach:{ftp:0,load:100,approved:false,msg:''},notes:{},step:0,sel:null,coachSel:null,filter:'All',q:'',samples:false,drafts:{}});
+let S;
+try{S=JSON.parse(localStorage.getItem('mm-coach-v2'))}catch(e){}
+S=Object.assign(defaults(),S||{});
+S.demo.planStart=ymd(DEMO_START);
+const save=()=>{try{localStorage.setItem('mm-coach-v2',JSON.stringify(S))}catch(e){}};
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)};
+
+/* live connection state */
+const L={on:false,loading:true,login:false,sb:null,me:null,email:'',owner:false,riders:{},coach:{},err:''};
+let VR='demo';
+const getRec=id=>id==='demo'?S.demo:L.riders[id];
+const getCoach=id=>id==='demo'?S.demoCoach:(L.coach[id]||{});
+const mine=()=>VR==='demo'||VR===L.me;
+
+/* ---------- coaching logic ---------- */
+const ZN=[[0,.55,'Z1','Recovery'],[.56,.75,'Z2','Endurance'],[.76,.9,'Z3','Tempo'],[.91,1.05,'Z4','Threshold'],[1.06,1.2,'Z5','VO2 max'],[1.21,1.5,'Z6','Anaerobic'],[1.51,9,'Z7','Sprint']];
+const HRZ=[[.5,.6],[.6,.7],[.7,.8],[.8,.9],[.9,1]];
+const zoneOf=p=>p<.555?1:p<.755?2:p<.905?3:p<1.055?4:p<1.205?5:p<1.505?6:7;
+const LIB={
+ z2:{n:'Endurance',why:'Aerobic base and fat use. Conversational pace, steady cadence 85–95.'},
+ ss:{n:'Sweet spot 3×12',why:'Raises FTP with manageable fatigue. Hard but controlled, seated.',set:[3,12,.9,5]},
+ tempo:{n:'Tempo 2×20',why:'Muscular endurance for long efforts. Smooth, steady pressure.',set:[2,20,.82,5]},
+ thr:{n:'Threshold 4×8',why:'Lifts your FTP directly. Hold the target, do not surge.',set:[4,8,1,4]},
+ vo2:{n:'VO2 max 5×4',why:'Raises your ceiling for climbs and attacks. Breathing hard by minute two.',set:[5,4,1.15,4]},
+ sprint:{n:'Sprints 8×30s',why:'Snap and acceleration for race moves. Full recovery between.',set:[8,.5,1.6,4.5]},
+ open:{n:'Openers',why:'Wakes the legs before the event without tiring them.',set:[3,1,1.1,3]},
+ rec:{n:'Recovery spin',why:'Easy movement to speed recovery. Keep it truly easy.'},
+ long:{n:'Long ride',why:'Durability and fuelling practice. Eat every 30–40 minutes.'},
+ event:{n:'Event day',why:'Pace the first hour in Z2, eat early, finish strong.'},
+ rest:{n:'Rest',why:'Recovery is where fitness is built. Sleep, eat well, stretch.'}
+};
+const KEYS={base:{_:['ss','tempo']},
+ build:{'Gran fondo':['thr','ss'],'Climbing event':['thr','vo2'],'Road race / crit':['vo2','sprint'],'Time trial':['thr','ss'],'Ultra / bikepacking':['tempo','ss'],'General fitness':['ss','vo2']},
+ peak:{'Gran fondo':['vo2','thr'],'Climbing event':['vo2','thr'],'Road race / crit':['sprint','vo2'],'Time trial':['thr','vo2'],'Ultra / bikepacking':['tempo','thr'],'General fitness':['vo2','ss']}};
+const PH={base:{n:'Base',c:'var(--z1)'},build:{n:'Build',c:'var(--z2)'},peak:{n:'Peak',c:'var(--z3)'},taper:{n:'Taper',c:'var(--z4)'}};
+
+function segsFor(t,D,phase){
+ if(t==='rest')return[];
+ if(t==='rec')return[[D,.5]];
+ if(t==='event')return[[Math.round(D*.4),.66],[Math.round(D*.4),.74],[Math.round(D*.2),.82]];
+ if(t==='z2')return[[10,.55],[Math.max(D-15,10),.68],[5,.5]];
+ if(t==='long'){const m=D-15;return(phase==='build'||phase==='peak')&&m>=90?[[10,.58],[Math.round(m*.35),.67],[15,.85],[Math.round(m*.3)-15,.67],[15,.85],[Math.round(m*.35)-15,.66],[5,.5]]:[[10,.58],[m,.67],[5,.5]]}
+ const[r0,on,p,off]=LIB[t].set;let r=r0;
+ while(r>1&&15+r*(on+off)>D)r--;
+ const s=[[10,.58]];for(let i=0;i<r;i++){s.push([on,p]);s.push([off,.52])}
+ const fill=D-15-r*(on+off);if(fill>=5)s.push([fill,.65]);s.push([5,.5]);return s
+}
+const mins=s=>s.reduce((a,x)=>a+x[0],0);
+const tss=s=>Math.round(s.reduce((a,[m,p])=>a+m/60*p*p*100,0));
+
+function assess(I){
+ const wt=+I.weight||70,ftp=+I.ftp||150,wkg=ftp/wt,days=I.days.map(Number),hrs=days.reduce((a,b)=>a+b,0),nd=days.filter(h=>h>0).length;
+ const lvl=wkg<2.5?'Novice':wkg<3.2?'Developing':wkg<3.9?'Trained':wkg<4.6?'Advanced':'Elite amateur';
+ const ev=parse(I.date),wks=ev?Math.round((ev-today)/864e5/7):12;
+ const dist=+(String(I.event).match(/(\d+)\s*km/i)||[])[1]||0;
+ const yrs=+I.years||0,longest=+I.longest||0,cur=+I.current||0,sleep=+I.sleep||7;
+ const good=[],imp=[],flags=[];
+ if(wkg>=3.5)good.push(`Strong power for your weight at ${wkg.toFixed(2)} W/kg, which helps on every climb.`);
+ else if(wkg>=2.8)good.push(`Solid ${wkg.toFixed(2)} W/kg for your experience, with clear room to grow.`);
+ if(yrs>=3)good.push(`${yrs} years of regular riding gives you a reliable aerobic base.`);
+ if(dist&&longest>=dist*.8)good.push(`You already ride ${longest} km, close to your ${dist} km target.`);
+ if(String(I.indoor).startsWith('Yes'))good.push('An indoor trainer makes structured intervals precise and time efficient.');
+ if(I.pm==='Yes')good.push('A power meter means every session has exact targets.');
+ if(nd>=4)good.push(`${nd} riding days a week makes consistency realistic.`);
+ if(dist&&longest<dist*.8)imp.push(`Endurance: build your long ride from ${longest} km toward ${Math.round(dist*.9)} km.`);
+ if(/^(Not|Est)/.test(I.ftpTested))imp.push('Do a ramp test in week 1 so your zones are accurate.');
+ if(wkg<3.2&&/Climb|fondo/i.test(I.goal))imp.push('Threshold power: sweet spot and threshold work will lift your climbing speed.');
+ if(/race|crit/i.test(I.goal))imp.push('Repeatability: VO2 and sprint sessions to handle surges.');
+ if(cur&&hrs<cur)imp.push(`You listed ${hrs} hours available but ride ${cur} now. We will plan for ${hrs}.`);
+ if(nd<3)imp.push('Fewer than 3 riding days: short midweek sessions would help a lot.');
+ if(sleep<7)imp.push(`Recovery: ${sleep} hours of sleep is low for this training. Aim for 7.5.`);
+ if(I.stress==='High')imp.push('High stress: intensity will be capped until stress eases.');
+ if(I.pm==='No')imp.push('No power meter: sessions use heart rate and feel, so allow a little drift.');
+ if(String(I.injury||'').trim())flags.push(`Injury noted: “${I.injury}”. Check bike fit and cap long rides until reviewed.`);
+ if(I.clear!=='Yes')flags.push('Medical clearance not confirmed. Confirm before hard sessions.');
+ if(wks<6)flags.push(`Only ${Math.max(wks,0)} weeks to the event. Plan is shortened.`);
+ let score=50+Math.min(yrs,6)*3+Math.min(hrs,10)*2+(sleep>=7?8:0)-(I.stress==='High'?10:I.stress==='Moderate'?4:0)-flags.length*4+(nd>=4?6:0);
+ score=Math.max(20,Math.min(96,Math.round(score)));
+ return{wkg,lvl,hrs,nd,good:good.slice(0,4),imp:imp.slice(0,4),flags,score}
+}
+
+function plan(I,START,loadPct){
+ const ev=parse(I.date)||addDays(START,84);
+ const N=Math.max(6,Math.min(24,Math.ceil((addDays(ev,1)-START)/864e5/7)));
+ const R=N-3,nb=Math.round(R*.45),na=R-nb;
+ const ph=i=>i<na?'base':i<na+nb?'build':i<N-1?'peak':'taper';
+ const h=I.days.map(Number),avail=h.reduce((a,b)=>a+b,0)||1,cur=+I.current||avail;
+ const f=Math.min(1,(cur*1.3+1)/avail)*(loadPct||100)/100;
+ const longD=h.indexOf(Math.max(...h));
+ const weeks=[];
+ for(let w=0;w<N;w++){
+  const p=ph(w),recw=(p==='base'||p==='build')&&w%4===2;
+  const load=p==='taper'?.6:recw?.6:p==='base'?.85+.05*Math.min(w,3):p==='peak'?.95:1;
+  const keys=p==='taper'?['open']:recw?['ss']:(KEYS[p][I.goal]||KEYS[p]._||KEYS.build['General fitness']);
+  let ki=0;const days=[];
+  const evIdx=w===N-1?(ev.getDay()+6)%7:-1;
+  for(let d=0;d<7;d++){
+   const date=addDays(START,w*7+d);let t,D=Math.max(30,Math.round(h[d]*60*f*load/5)*5);
+   if(d===evIdx){t='event';D=Math.max(180,Math.round(h[longD]*60*1.2/5)*5)}
+   else if(w===N-1&&d>evIdx)t='rest';
+   else if(!h[d])t='rest';
+   else if(w===N-1&&d===evIdx-1)t='rest';
+   else if(d===longD&&p!=='taper'&&!recw)t='long';
+   else if(ki<keys.length&&h[d]>=1&&d!==(longD+1)%7)t=keys[ki++];
+   else t=d===(longD+1)%7?'rec':'z2';
+   if(t==='rest')D=0;if(t==='rec')D=Math.min(D,50);
+   const s=segsFor(t,D,p);
+   days.push({w,d,date,key:ymd(date),t,s,min:mins(s),tss:t==='event'?Math.round(D/60*55):tss(s)});
+  }
+  weeks.push({w,p,recw,days,min:days.reduce((a,x)=>a+x.min,0),tss:days.reduce((a,x)=>a+x.tss,0)});
+ }
+ return{N,weeks,ev}
+}
+
+/* one rider's full picture */
+function ctx(id){
+ const r=getRec(id);if(!r||!r.submitted||!r.intake)return null;
+ const c=getCoach(id);
+ const I={...r.intake,days:(r.intake.days||[0,0,0,0,0,0,0]).map(Number)};
+ I.ftp=+c.ftp||+I.ftp||150;I.weight=+I.weight||70;I.maxhr=+I.maxhr||185;
+ const start=parse(r.planStart)||monday(today);
+ const P=plan(I,start,c.load||100),A=assess(I);
+ const cur=Math.floor((monday(today)-start)/864e5/7);
+ const rides=Array.isArray(r.rides)?r.rides:[];
+ const byDate={};rides.forEach(x=>{(byDate[x.date]=byDate[x.date]||[]).push(x)});
+ let done=r.done||{};
+ if(id==='demo'&&!S.demo.done){const d={},miss=new Set(['1-2','1-3','2-4']);P.weeks.forEach(W=>W.days.forEach(x=>{if(x.t!=='rest'&&x.key<TODAY&&!miss.has(x.w+'-'+x.d))d[x.w+'-'+x.d]=1}));S.demo.done=done=d}
+ return{id,r,c,I,A,P,start,cur,cw:Math.max(0,Math.min(cur,P.N-1)),rides,byDate,done,demo:id==='demo'}
+}
+const rideMin=(X,x)=>(X.byDate[x.key]||[]).reduce((a,b)=>a+(+b.min||0),0);
+const isDone=(X,x)=>x.t!=='rest'&&(!!X.done[x.w+'-'+x.d]||rideMin(X,x)>=x.min*.5);
+const rideTss=(r,ftp)=>{const h=(+r.min||0)/60,w=+r.np||+r.w;return Math.round(w&&ftp?h*(w/ftp)**2*100:h*50)};
+
+function stats(X){
+ const real=X.rides.length>0;
+ const ws=X.P.weeks.slice(0,X.cw+1).filter(W=>X.cur>=0).map(W=>{
+  const due=W.days.filter(x=>x.t!=='rest'&&x.key<TODAY),dn=due.filter(x=>isDone(X,x));
+  const ridden=real?W.days.reduce((a,x)=>a+rideMin(X,x),0):dn.reduce((a,x)=>a+x.min*(.95+((x.d*7+x.w)%10)/100),0);
+  return{W,plan:due.reduce((a,x)=>a+x.min,0),done:ridden,due:due.length,dn:dn.length,keys:due.filter(x=>LIB[x.t].set).length,keysDone:dn.filter(x=>LIB[x.t].set).length}});
+ const due=ws.reduce((a,b)=>a+b.due,0),dn=ws.reduce((a,b)=>a+b.dn,0);
+ // fitness (42 day) and fatigue (7 day) from daily load
+ const load={};
+ if(real)X.rides.forEach(r=>{load[r.date]=(load[r.date]||0)+rideTss(r,X.I.ftp)});
+ else X.P.weeks.forEach(W=>W.days.forEach(x=>{if(isDone(X,x))load[x.key]=(load[x.key]||0)+x.tss}));
+ let ctl=X.demo?38:0,atl=X.demo?38:0;
+ for(let i=-90;i<=0;i++){const t=load[ymd(addDays(today,i))]||0;ctl+=(t-ctl)/42;atl+=(t-atl)/7}
+ const last=X.rides.map(r=>r.date).sort().pop();
+ const best={};X.rides.filter(r=>r.date>=ymd(addDays(today,-42))).forEach(r=>{for(const k in r.best||{})best[k]=Math.max(best[k]||0,r.best[k])});
+ const estFtp=best[1200]?Math.round(best[1200]*.95):0;
+ return{ws,due,comp:due?Math.round(dn/due*100):100,keys:ws.reduce((a,b)=>a+b.keys,0),keysDone:ws.reduce((a,b)=>a+b.keysDone,0),hours:ws.reduce((a,b)=>a+b.done,0)/60,ctl:Math.round(ctl),form:Math.round(ctl-atl),last,best,estFtp,real}
+}
+
+/* ---------- writes (Supabase) ---------- */
+let wq=Promise.resolve();
+const queue=fn=>(wq=wq.then(fn).catch(e=>{console.warn(e);toast('Could not save. Check your connection and try again.')}));
+function writeRec(id,patch){
+ if(id==='demo'){Object.assign(S.demo,patch);save();route();return}
+ if(!L.on)return;
+ const data={...(L.riders[id]||{}),...patch};L.riders[id]=data;route();
+ queue(async()=>{const{error}=await L.sb.from('riders').upsert({id,data,updated_at:new Date().toISOString()});if(error)throw error});
+}
+function writeCoach(id,patch){
+ if(id==='demo'){Object.assign(S.demoCoach,patch);save();route();return}
+ if(!L.on)return;
+ const data={ftp:0,load:100,approved:false,msg:'',...(L.coach[id]||{}),...patch};L.coach[id]=data;route();
+ queue(async()=>{const{error}=await L.sb.from('coach_notes').upsert({rider_id:id,data,updated_at:new Date().toISOString()});if(error)throw error});
+}
+
+/* ---------- ride files ---------- */
+function bestPower(sec){
+ const out={};for(const w of [5,60,300,1200]){if(sec.length<w)continue;let s=0,b=0;for(let i=0;i<sec.length;i++){s+=sec[i];if(i>=w)s-=sec[i-w];if(i>=w-1)b=Math.max(b,s/w)}out[w]=Math.round(b)}return out
+}
+function parseTrack(text,file){
+ const d=new DOMParser().parseFromString(text,'application/xml');
+ if(d.getElementsByTagName('parsererror').length)throw new Error('not a GPX or TCX file');
+ const pts=[...d.getElementsByTagName('trkpt'),...d.getElementsByTagNameNS('*','Trackpoint')];
+ if(pts.length<10)throw new Error('no track points found');
+ const val=(p,n)=>{const e=p.getElementsByTagNameNS('*',n)[0];return e?e.textContent.trim():''};
+ const rows=pts.map(p=>({t:Date.parse(val(p,'time')||val(p,'Time')),w:+(val(p,'power')||val(p,'Watts'))||0,hr:+(val(p,'hr')||(p.getElementsByTagNameNS('*','HeartRateBpm')[0]?.textContent.trim()))||0,lat:+(p.getAttribute('lat')||val(p,'LatitudeDegrees')),lon:+(p.getAttribute('lon')||val(p,'LongitudeDegrees')),dm:+val(p,'DistanceMeters')||0})).filter(r=>r.t);
+ const nm=d.getElementsByTagName('trk')[0]?.getElementsByTagName('name')[0]?.textContent||d.getElementsByTagNameNS('*','Notes')[0]?.textContent||'';
+ return summarize(rows,nm||file.replace(/\.[^.]+$/,''))
+}
+function summarize(rows,name){
+ if(rows.length<10)throw new Error('the file has no timed track points');
+ let mv=0,km=0;const sec=[];
+ for(let i=1;i<rows.length;i++){const a=rows[i-1],b=rows[i],g=(b.t-a.t)/1000;if(g>0&&g<=10){mv+=g;for(let k=0;k<g;k++)sec.push(b.w)}
+  if(a.lat&&b.lat){const R=6371,dl=(b.lat-a.lat)*Math.PI/180,dn=(b.lon-a.lon)*Math.PI/180,x=Math.sin(dl/2)**2+Math.cos(a.lat*Math.PI/180)*Math.cos(b.lat*Math.PI/180)*Math.sin(dn/2)**2;km+=2*R*Math.asin(Math.sqrt(x))}}
+ const maxDm=Math.max(...rows.map(r=>r.dm||0));if(maxDm)km=maxDm/1000;
+ const hasW=sec.some(v=>v>0),avg=hasW?Math.round(sec.reduce((a,b)=>a+b,0)/sec.length):0;
+ let np=0;if(hasW&&sec.length>30){let s=0,acc=0,n=0;for(let i=0;i<sec.length;i++){s+=sec[i];if(i>=30)s-=sec[i-30];if(i>=29){acc+=(s/30)**4;n++}}np=Math.round((acc/n)**.25)}
+ const hrs=rows.filter(r=>r.hr).map(r=>r.hr);
+ return{id:'f'+rows[0].t,date:ymd(new Date(rows[0].t)),name:String(name).slice(0,80),min:Math.round(mv/60),km:Math.round(km*10)/10,w:avg,np,hr:hrs.length?Math.round(hrs.reduce((a,b)=>a+b,0)/hrs.length):0,best:hasW?bestPower(sec):{},src:'file'}
+}
+function addRides(list){
+ const X=ctx(VR);const r=getRec(VR);if(!r)return;
+ const m=new Map((r.rides||[]).map(x=>[x.id,x]));list.forEach(x=>m.set(x.id,x));
+ const rides=[...m.values()].sort((a,b)=>a.date<b.date?1:-1).slice(0,120);
+ writeRec(VR,{rides});
+ return list.length
+}
+
+/* FIT files (Garmin, Wahoo, Zwift exports): read the record messages */
+function parseFit(buf){
+ const v=new DataView(buf),hs=v.getUint8(0);
+ if(buf.byteLength<14||String.fromCharCode(v.getUint8(8),v.getUint8(9),v.getUint8(10),v.getUint8(11))!=='.FIT')throw new Error('not a FIT file');
+ const end=Math.min(buf.byteLength,hs+v.getUint32(4,true));
+ const defs={},rows=[];let p=hs,last=0;
+ const rd=(o,s,le)=>s===1?v.getUint8(o):s===2?v.getUint16(o,le):s===4?v.getUint32(o,le):null;
+ while(p<end){
+  const h=v.getUint8(p++);
+  if(h&0x80){ // compressed timestamp
+   const lt=(h>>5)&3,off=h&31,d=defs[lt];if(!d)throw new Error('bad FIT data');
+   let ts=(last&~31)+off;if(off<(last&31))ts+=32;last=ts;
+   const r=readMsg(d,p);p+=d.len;if(d.g===20){r.ts=ts;push(r)}continue}
+  const lt=h&15;
+  if(h&0x40){
+   const le=v.getUint8(p+1)===0,g=v.getUint16(p+2,le),n=v.getUint8(p+4);p+=5;
+   const f=[];let len=0;for(let i=0;i<n;i++){f.push([v.getUint8(p),v.getUint8(p+1)]);len+=v.getUint8(p+1);p+=3}
+   if(h&0x20){const nd=v.getUint8(p++);for(let i=0;i<nd;i++){len+=v.getUint8(p+1);p+=3}}
+   defs[lt]={g,le,f,len};
+  }else{
+   const d=defs[lt];if(!d)throw new Error('bad FIT data');
+   const r=readMsg(d,p);p+=d.len;if(r.ts!=null)last=r.ts;if(d.g===20)push(r)
+  }
+ }
+ function readMsg(d,o){const r={};for(const[num,s]of d.f){const x=rd(o,s,d.le);o+=s;if(x==null)continue;
+  if(num===253&&x!==0xFFFFFFFF)r.ts=x;else if(d.g===20){if(num===7&&s===2&&x!==0xFFFF)r.w=x;else if(num===3&&s===1&&x!==0xFF)r.hr=x;else if(num===5&&s===4&&x!==0xFFFFFFFF)r.dm=x/100}}return r}
+ function push(r){if(r.ts!=null)rows.push({t:(r.ts+631065600)*1000,w:r.w||0,hr:r.hr||0,dm:r.dm||0,lat:0,lon:0})}
+ return rows
+}
+/* Workout file for Zwift and MyWhoosh (.zwo) */
+function zwo(x,name){
+ const steps=x.s.map(([m,p],i)=>{const d=Math.round(m*60),pw=p.toFixed(2);
+  if(i===0&&p<.65)return`    <Warmup Duration="${d}" PowerLow="0.45" PowerHigh="${pw}"/>`;
+  if(i===x.s.length-1&&p<.6)return`    <Cooldown Duration="${d}" PowerLow="${pw}" PowerHigh="0.40"/>`;
+  return`    <SteadyState Duration="${d}" Power="${pw}"/>`}).join('\n');
+ const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ return`<workout_file>\n  <author>Made Moments Coaching</author>\n  <name>${e(name)}</name>\n  <description>${e(LIB[x.t].why)}</description>\n  <sportType>bike</sportType>\n  <workout>\n${steps}\n  </workout>\n</workout_file>\n`
+}
+function download(text,filename){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/xml'}));a.download=filename;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+
+/* ---------- render helpers ---------- */
+const profile=(s,max=1.7)=>{const t=mins(s)||1;return s.map(([m,p])=>`<div style="width:${m/t*100}%;height:${Math.min(p/max,1)*100}%;background:var(--z${zoneOf(p)})" title="${hm(m)} at ${Math.round(p*100)}% FTP"></div>`).join('')};
+const firstName=n=>esc(String(n||'').trim().split(/\s+/)[0]||'Rider');
+
+/* ---------- views ---------- */
+const ROUTES=[['intake','Intake'],['assessment','Assessment'],['plan','Plan'],['review','Review'],['connect','Rides & apps']];
+function nav(r,X){
+ const coach=r==='coach',canCoach=!L.on||L.owner;
+ $('#asCoach').hidden=!canCoach;$('#asClient').hidden=!canCoach;$('#signOut').hidden=!L.on;
+ $('#asClient').setAttribute('aria-pressed',!coach);$('#asCoach').setAttribute('aria-pressed',coach);
+ const sub=!!X;
+ $('#steps').innerHTML=coach?`<a href="#coach" aria-current="page">Client dashboard</a>`:
+  ROUTES.map(([k,n],i)=>{const ok=(i<2&&sub)||(k==='connect'&&X&&X.rides.length);return`<a href="#${k}" ${k===r?'aria-current="page"':''} class="${ok?'ok':''}"><i>${ok?'✓':i+1}</i>${n}</a>`}).join('');
+ const b=$('#banner');
+ if(!L.on&&!L.loading){b.hidden=false;b.innerHTML=L.sb?'Preview with a sample rider. <a href="#" id="toLogin">Sign in</a> to use your own plan.':'Preview with sample data. Add the Supabase settings in config.js to save real riders.'}
+ else if(L.on&&!coach&&VR!==L.me){const n=VR==='demo'?'Lina (sample rider)':(getRec(VR)?.intake?.name||'this rider');b.hidden=false;b.innerHTML=`Viewing ${esc(n)}’s screens as their coach. <a href="#coach">Back to dashboard</a>`}
+ else b.hidden=true;
+}
+
+function formIntake(){
+ if(VR==='demo')return S.demo.intake;
+ if(!S.drafts[VR]){const r=getRec(VR);S.drafts[VR]=r?.intake?JSON.parse(JSON.stringify(r.intake)):blankIntake()}
+ return S.drafts[VR]
+}
+function vIntake(){
+ const I=formIntake(),fs=[...document.querySelectorAll('#intakeForm fieldset')];
+ S.step=Math.min(S.step,fs.length-1);
+ fs.forEach((f,i)=>f.hidden=i!==S.step);
+ $('#stepTitle').textContent=fs[S.step].dataset.step;
+ $('#stepNo').textContent=`Step ${S.step+1} of ${fs.length}`;
+ $('#progBar').style.width=(S.step+1)/fs.length*100+'%';
+ $('#back').disabled=S.step===0;
+ $('#next').textContent=S.step===fs.length-1?(getRec(VR)?.submitted?'Save changes and rebuild my plan':'Submit and build my plan'):'Next';
+ document.querySelectorAll('[data-k]').forEach(e=>{if(e!==document.activeElement)e.value=I[e.dataset.k]??''});
+ const opts=[0,.5,1,1.5,2,2.5,3,3.5,4,5,6];
+ if(!$('#daysIn').contains(document.activeElement))$('#daysIn').innerHTML=DAYS.map((d,i)=>`<label>${d}<select id="day-${i}" data-day="${i}">${opts.map(o=>`<option value="${o}" ${+I.days[i]===o?'selected':''}>${o}h</option>`).join('')}</select></label>`).join('');
+ $('#intakeNote').textContent=VR==='demo'?'Sample rider answers are filled in so you can click straight through.':'Your answers save to your coach when you submit. Only you and your coach can see them.';
+}
+
+function vAssessment(X){
+ const{I,A,c}=X,f=I.ftp;
+ $('#v-assessment').innerHTML=`
+ <div class="head"><div><h1>${firstName(I.name)}, here is where you stand</h1><p>Built from your intake for ${esc(I.event||I.goal)}. ${c.approved?'Reviewed and approved by your coach.':'Your coach reviews this and may adjust it.'}</p></div>
+ <div class="row"><span class="pill ${c.approved?'ok':''}">${c.approved?'Coach approved':'Awaiting coach review'}</span><a class="btn pri" href="#plan">See my plan</a></div></div>
+ <div class="grid g4">
+  <div class="card"><div class="lbl">Power to weight</div><div class="big">${A.wkg.toFixed(2)}<small style="font-size:.45em"> W/kg</small></div><div class="note">${A.lvl} level</div></div>
+  <div class="card"><div class="lbl">FTP</div><div class="big">${f} W</div><div class="note">${+c.ftp?'Set by your coach':esc(I.ftpTested)}</div></div>
+  <div class="card"><div class="lbl">Training time</div><div class="big">${A.hrs} h</div><div class="note">per week over ${A.nd} days</div></div>
+  <div class="card"><div class="lbl">Readiness</div><div class="big">${A.score}<small style="font-size:.45em">/100</small></div><div class="meter"><span style="width:${A.score}%"></span></div></div>
+ </div>
+ <div class="grid g2" style="margin-top:16px">
+  <div class="card"><h3>What you are good at</h3><ul class="l">${A.good.map(x=>`<li>${esc(x)}</li>`).join('')||'<li>We will learn your strengths from your first two weeks of rides.</li>'}</ul></div>
+  <div class="card"><h3>Where to improve</h3><ul class="l imp">${A.imp.map(x=>`<li>${esc(x)}</li>`).join('')||'<li>No clear limiters yet. Keep riding consistently.</li>'}</ul></div>
+ </div>
+ ${A.flags.length?`<div class="msg" style="margin-top:16px"><b>For your coach to check</b><ul class="l imp">${A.flags.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+ <div class="card" style="margin-top:16px"><div class="head" style="margin:0 0 8px"><h3>Your training zones</h3><span class="note">Power from FTP ${f} W, heart rate from max ${I.maxhr} bpm</span></div>
+  <div class="scroll"><table class="zt"><thead><tr><th>Zone</th><th>Feel</th><th>Power</th><th>Heart rate</th></tr></thead><tbody>
+  ${ZN.map(([a,b,z,n],i)=>`<tr><td><span class="sw" style="background:var(--z${i+1})"></span>${z} ${n}</td><td>${['Very easy, chatting','All day, can talk','Steady, short sentences','Hard, few words','Very hard, breathless','Max effort, under 2 min','All out sprint'][i]}</td><td>${i===6?`${Math.round(a*f)}+ W`:`${Math.round(a*f)}–${Math.round(b*f)} W`}</td><td>${i<5?`${Math.round(HRZ[i][0]*I.maxhr)}–${Math.round(HRZ[i][1]*I.maxhr)} bpm`:'not useful'}</td></tr>`).join('')}
+  </tbody></table></div></div>`;
+}
+
+function vPlan(X){
+ const{P,I,c}=X,TD=(today.getDay()+6)%7;
+ if(!S.sel||!P.weeks[S.sel.w])S.sel={w:X.cw,d:X.cur<0?0:TD};
+ const W=P.weeks[S.sel.w],x=W.days[S.sel.d],Lb=LIB[x.t],isT=x.key===TODAY;
+ const rd=X.byDate[x.key]||[];
+ $('#v-plan').innerHTML=`
+ <div class="hero">
+  <div><div class="lbl">${isT?'Today':DAYS[x.d]+' '+fmt(x.date)} · Week ${x.w+1} of ${P.N} · ${PH[W.p].n}${W.recw?' recovery':''}</div>
+   <h1 style="margin:6px 0 8px">${esc(x.t==='event'?(I.event||'Event day'):Lb.n)}</h1>
+   <p style="color:#e9e1d2;max-width:52ch">${esc(Lb.why)}</p>
+   ${x.t!=='rest'?`<div class="row" style="margin-top:14px;gap:22px"><div><div class="lbl">Duration</div><b style="font-size:20px">${hm(x.min)}</b></div><div><div class="lbl">Load</div><b style="font-size:20px">${x.tss} TSS</b></div><div><div class="lbl">Main target</div><b style="font-size:20px">${Math.round(Math.max(...x.s.map(s=>s[1]))*I.ftp)} W</b></div></div>
+   ${rd.length?`<p style="color:#e0bd4c;margin-top:12px">Ridden: ${rd.map(r=>`${esc(r.name)} · ${hm(r.min)}${r.w?` · ${r.w} W avg`:''}`).join('; ')}</p>`:''}
+   <div class="row" style="margin-top:18px">${x.key<=TODAY&&mine()?`<button class="btn gold" data-act="done">${X.done[x.w+'-'+x.d]?'Completed ✓ · undo':'Mark as completed'}</button>`:''}<button class="btn" style="border-color:#f7f1e7;color:#f7f1e7" data-act="zwo">Download for Zwift / MyWhoosh</button>${mine()?`<a class="btn" style="border-color:#f7f1e7;color:#f7f1e7" href="#connect">Upload this ride</a>`:''}</div>`:''}
+  </div>
+  <div>${x.s.length?`<div class="prof" aria-label="Workout power profile">${profile(x.s)}</div><div class="segs">${x.s.slice(0,7).map(s=>`<div><span>${hm(s[0])}</span><span>Z${zoneOf(s[1])} · ${Math.round(s[1]*100)}% FTP</span><b>${Math.round(s[1]*I.ftp)} W</b></div>`).join('')}${x.s.length>7?`<div><span></span><span class="lbl">+${x.s.length-7} more steps</span><span></span></div>`:''}</div>`:'<p style="color:#e9e1d2">No riding today. A 10 minute mobility routine is a good idea.</p>'}</div>
+ </div>
+ <div class="card" style="margin-top:16px">
+  <div class="row" style="justify-content:space-between"><h3>Season plan to ${fmt(P.ev)}</h3><span class="note">${P.N} weeks · ${c.approved?'approved by your coach':'draft until your coach approves'}</span></div>
+  <div class="phases">${['base','build','peak','taper'].map(k=>{const n=P.weeks.filter(w=>w.p===k).length;return n?`<div style="flex:${n};background:${PH[k].c}">${PH[k].n} · ${n}w</div>`:''}).join('')}</div>
+  <div class="phases" style="margin:0">${P.weeks.map(w=>`<button aria-label="Week ${w.w+1}" data-wk="${w.w}" style="flex:1;height:${18+w.tss/12}px;max-height:56px;align-self:end;border:0;border-radius:3px;background:${w.w===S.sel.w?'var(--ink)':w.w===X.cur?'var(--gold)':'var(--sand)'};min-height:18px"></button>`).join('')}</div>
+  <div class="row note" style="justify-content:space-between"><span>Bar height = weekly load. Gold = this week.</span><span>Tap a week</span></div>
+ </div>
+ <div class="row" style="justify-content:space-between;margin:24px 0 12px">
+  <div><h2>Week ${W.w+1} · ${PH[W.p].n}${W.recw?' (recovery)':''}</h2><div class="note">${fmt(W.days[0].date)} – ${fmt(W.days[6].date)} · ${hm(W.min)} · ${W.tss} TSS · ${W.days.filter(d=>d.t!=='rest').length} rides</div></div>
+  <div class="row"><button class="btn" data-act="pw" ${W.w===0?'disabled':''} aria-label="Previous week">‹ Prev</button><button class="btn" data-act="tw">This week</button><button class="btn" data-act="nw" ${W.w===P.N-1?'disabled':''} aria-label="Next week">Next ›</button></div>
+ </div>
+ <div class="wk">${W.days.map(d=>`<button class="day ${d.t==='rest'?'rest':''} ${d.key===TODAY?'today':''}" data-day2="${d.d}" aria-pressed="${d.d===S.sel.d}">
+   <span class="d">${d.key===TODAY?'Today':DAYS[d.d]} ${d.date.getDate()}</span>
+   <span class="n">${esc(d.t==='event'?'Event day':LIB[d.t].n)}</span>
+   ${d.s.length?`<div class="prof">${profile(d.s)}</div><span class="m">${hm(d.min)} · ${d.tss} TSS</span>`:''}
+   ${d.t!=='rest'&&d.key<TODAY?(isDone(X,d)?'<span class="tick">✓ Done</span>':'<span class="miss">Missed</span>'):''}
+  </button>`).join('')}</div>
+ <p class="note" style="margin-top:12px">Zones run from pale sand (easy) to black (all out). Targets update when your coach changes your FTP.</p>`;
+}
+
+function vReview(X){
+ const st=stats(X),{I,P,c}=X,f=I.ftp,nx=P.weeks[Math.min(X.cw+1,P.N-1)].p;
+ const good=[],imp=[];
+ if(st.due&&st.comp>=85)good.push(`Consistency: ${st.comp}% of sessions completed. This is the biggest driver of progress.`);
+ if(st.keys&&st.keysDone===st.keys)good.push('Every key interval session done, so quality is on target.');
+ if(st.estFtp&&st.estFtp>f)good.push(`Your best 20 minutes suggests an FTP near ${st.estFtp} W, up from ${f} W.`);
+ if(X.demo)good.push('5 minute power up about 4% on the last block, a sign the sweet spot work is landing.');
+ if(st.due&&st.comp<85)imp.push(`Completion at ${st.comp}%. When a day falls through, swap days rather than skip.`);
+ if(st.keysDone<st.keys)imp.push(`${st.keys-st.keysDone} key session${st.keys-st.keysDone>1?'s':''} missed. Key sessions come first when time is short.`);
+ if(st.form<-20)imp.push(`Fatigue is high (form ${st.form}). Keep the next two days easy.`);
+ if(+I.sleep<7)imp.push('Sleep is under 7 hours. That limits how much training you absorb.');
+ if(String(I.injury||'').trim())imp.push('Keep an eye on the injury you noted and tell your coach if it flares.');
+ if(!X.demo&&!X.rides.length)imp.push('No rides logged yet. Upload ride files or log them so your coach can see your progress.');
+ const title=X.cur<0?'Your plan starts on '+fmt(X.start):!st.due?'Your first week is underway':st.comp>=80?`${X.cw+1} weeks in, you are on track`:`${X.cw+1} weeks in, let's tighten up`;
+ const curve=[['5 s',5,4.2,.97],['1 min',60,1.9,.98],['5 min',300,1.22,.96],['20 min',1200,1.05,.97]];
+ const pts=X.demo?curve.map(([n,k,m,o])=>[n,Math.round(f*m),Math.round(f*m*o)]):curve.map(([n,k])=>[n,st.best[k]||0,0]);
+ const mx=Math.max(1,...pts.map(p=>p[1]));
+ const ridesList=X.rides.slice(0,6);
+ $('#v-review').innerHTML=`
+ <div class="head"><div><h1>${esc(title)}</h1><p>Weeks 1 to ${X.cw+1}. Every logged or uploaded ride is matched to the plan by date.</p></div><a class="btn" href="#connect">Log or upload rides</a></div>
+ <div class="grid g4">
+  <div class="card"><div class="lbl">Sessions completed</div><div class="big">${st.due?st.comp+'%':'–'}</div><div class="meter"><span style="width:${st.due?st.comp:0}%"></span></div></div>
+  <div class="card"><div class="lbl">Key sessions</div><div class="big">${st.keysDone}/${st.keys}</div><div class="note">intervals done as planned</div></div>
+  <div class="card"><div class="lbl">Ride time</div><div class="big">${st.hours.toFixed(1)} h</div><div class="note">since the plan started</div></div>
+  <div class="card"><div class="lbl">Fitness / form</div><div class="big">${st.ctl} <small style="font-size:.45em">/ ${st.form>0?'+':''}${st.form}</small></div><div class="note">${st.form<-20?'Tired, ease off':st.form>5?'Fresh':'Training well'}</div></div>
+ </div>
+ ${c.msg?`<div class="msg" style="margin-top:16px"><div class="lbl">From your coach</div><p style="margin:.3em 0 0">${esc(c.msg)}</p></div>`:''}
+ <div class="grid g2" style="margin-top:16px">
+  <div class="card"><h3>Planned vs ridden each week</h3><p class="note">Dashed = planned so far, gold = ridden</p><div class="bars" style="margin-top:12px">${st.ws.map(w=>{const m=Math.max(...st.ws.map(x=>Math.max(x.plan,x.done)),1);return`<div class="br"><span>Week ${w.W.w+1}</span><div class="t"><span class="p" style="width:${w.plan/m*100}%"></span><span class="a" style="width:${w.done/m*100}%"></span></div><span>${hm(w.done)}</span></div>`}).join('')||'<p class="note">Nothing to compare yet.</p>'}</div></div>
+  <div class="card"><h3>Best power${X.demo?', this block vs last':', last 6 weeks'}</h3><p class="note">${X.demo?'Gold = this block, sand = last block':'From uploaded ride files with power'}</p>
+   ${pts.some(p=>p[1])?`<div class="pc" style="margin-top:12px;grid-template-columns:repeat(4,minmax(0,1fr))">${pts.map(([n,v,o])=>`<div><div class="c">${o?`<span style="height:${o/mx*100}%;background:var(--sand)"></span>`:''}<span style="height:${v/mx*100}%;background:var(--gold)"></span></div><b>${v?v+' W':'–'}</b><small>${n}</small></div>`).join('')}</div>`:'<p class="note" style="margin-top:12px">Upload a GPX or TCX file with power data to see your best efforts here.</p>'}</div>
+ </div>
+ ${!X.demo&&ridesList.length?`<div class="card" style="margin-top:16px"><h3>Latest rides</h3>${ridesList.map(r=>`<div class="tg"><div><b style="font-weight:500">${esc(r.name)}</b><div class="note">${esc(fmt(parse(r.date)||today))} · ${hm(r.min)}${r.km?` · ${r.km} km`:''}${r.w?` · ${r.w} W avg`:''}${r.hr?` · ${r.hr} bpm`:''}</div></div><span class="pill">${esc({strava:'Strava',file:'File',manual:'Logged'}[r.src]||'Ride')}</span></div>`).join('')}</div>`:''}
+ <div class="grid g3" style="margin-top:16px">
+  <div class="card"><h3>Going well</h3><ul class="l">${good.map(x=>`<li>${esc(x)}</li>`).join('')||'<li>Log a few rides and this fills in.</li>'}</ul></div>
+  <div class="card"><h3>Work on next</h3><ul class="l imp">${imp.map(x=>`<li>${esc(x)}</li>`).join('')||'<li>Nothing urgent. Keep going.</li>'}</ul></div>
+  <div class="card"><h3>Next block focus</h3><p>${nx==='build'?'Build phase: threshold intervals get longer and the long ride adds two tempo blocks.':nx==='peak'?'Peak phase: race-pace efforts and VO2 work, with total hours held steady.':nx==='taper'?'Taper: volume drops, short sharp efforts keep the legs awake.':'Base phase continues: more endurance time and steady sweet spot.'}</p><p class="note">FTP retest planned for the end of week ${Math.min(X.cw+3,P.N-1)}.</p></div>
+ </div>
+ ${X.demo?'<p class="note" style="margin-top:12px">Ride numbers for the sample rider are made up.</p>':''}`;
+}
+
+function vConnect(X){
+ 
+ $('#v-connect').innerHTML=`
+ <div class="head"><div><h1>Add your rides</h1><p>Upload the file from your bike computer or app, or type a ride in. Each ride is matched to your plan by date.</p></div></div>
+ <div class="grid g3">
+  <div class="card app"><div class="row"><span class="ic">↑</span><b>Upload ride files</b></div>
+   <p class="note" style="margin:0">FIT, GPX or TCX files from Garmin, Wahoo, Zwift, MyWhoosh or Strava. Power, heart rate and distance are read from the file.</p>
+   <label class="btn pri" for="file" style="justify-content:center">Choose files</label><input id="file" type="file" accept=".fit,.gpx,.tcx" multiple hidden ${mine()?'':'disabled'}>
+   <div id="drop" class="note" style="border:1px dashed light-dark(#d9cbb2,#4a4236);border-radius:12px;padding:14px;text-align:center">or drop files here</div></div>
+  <div class="card app"><div class="row"><span class="ic">S</span><b>Strava and Garmin sync</b></div>
+   <p class="note" style="margin:0">Coming later. For now, upload the ride file. From Strava: open the ride, ⋯ menu, Export Original. From Garmin Connect: ride, gear menu, Export Original (unzip it first).</p></div>
+  <div class="card app"><div class="row"><span class="ic">+</span><b>Log a ride</b></div>
+   <form id="logForm" class="grid" style="gap:10px">
+    <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+     <label class="f">Date<input id="lg-date" type="date" value="${TODAY}" max="${TODAY}" required></label>
+     <label class="f">Minutes<input id="lg-min" type="number" min="5" required></label>
+     <label class="f">Distance km<input id="lg-km" type="number" step="0.1"></label>
+     <label class="f">Avg power W<input id="lg-w" type="number"></label></div>
+    <label class="f">Name<input id="lg-name" placeholder="Saturday group ride"></label>
+    <button class="btn pri" ${mine()?'':'disabled'}>Add ride</button></form></div>
+ </div>
+ <div class="card" style="margin-top:16px"><h3>Your rides</h3>${X.rides.length?X.rides.slice(0,20).map(x=>`<div class="tg"><div><b style="font-weight:500">${esc(x.name)}</b><div class="note">${esc(fmt(parse(x.date)||today))} · ${hm(x.min)}${x.km?` · ${x.km} km`:''}${x.w?` · ${x.w} W avg`:''}${x.np?` · ${x.np} W NP`:''}${x.hr?` · ${x.hr} bpm`:''}</div></div><div class="row"><span class="pill">${esc({strava:'Strava',file:'File',manual:'Logged'}[x.src]||'Ride')}</span>${mine()?`<button class="btn" style="min-height:36px;padding:0 12px" data-del="${esc(x.id)}" aria-label="Remove ride">Remove</button>`:''}</div></div>`).join(''):'<p class="note">No rides yet. Your first upload shows up here and on your plan.</p>'}</div>
+ `;
+}
+
+/* ---------- coach ---------- */
+const ROSTER=[['c1','Omar Saleh','Climbing event','Build',92,-8,'Yesterday',''],['c2','Priya Nair','General fitness','Base',64,4,'5 days ago','Missed sessions'],['c3','Daniel Cruz','Road race / crit','Peak',88,-22,'Today','Fatigue high'],['c4','Mei Tan','Gran fondo','Base',97,2,'Today',''],['c5','Jonas Weber','Time trial','Build',81,-5,'2 days ago',''],['c6','Sara Ali','Ultra / bikepacking','Build',73,-12,'Yesterday','FTP test due'],['c7','Tom Reyes','Gran fondo','Taper',95,9,'Today','']];
+const ago=d=>{if(!d)return'none yet';const n=Math.round((today-parse(d))/864e5);return n<=0?'Today':n===1?'Yesterday':n+' days ago'};
+function rowFor(id){
+ const X=ctx(id);
+ if(!X){const r=getRec(id);return{id,name:r?.intake?.name||'New rider',goal:r?.intake?.goal||'–',phase:'–',comp:0,form:0,last:'none yet',flag:'Intake not finished',X:null}}
+ const st=stats(X),W=X.P.weeks[X.cw];
+ const flag=!X.c.approved?'New intake to review':st.form<-20?'Fatigue high':st.due>=3&&st.comp<70?'Missed sessions':!X.demo&&(!st.last||st.last<ymd(addDays(today,-7)))&&X.cur>=1?'No rides in 7 days':X.A.flags.length&&!X.c.ok?'Check health note':'';
+ return{id,name:X.I.name||'Rider',goal:X.I.goal,phase:X.cur<0?'Starts '+fmt(X.start):PH[W.p].n,comp:st.comp,form:st.form,last:ago(st.last),flag,X,st}
+}
+function clients(){
+ const ids=L.on?Object.keys(L.riders):[];
+ const live=ids.map(rowFor);
+ const sample=(!L.on||S.samples)?[rowFor('demo'),...ROSTER.map(([id,name,goal,phase,comp,form,last,flag])=>({id,name,goal,phase,comp,form,last,flag,sample:1}))]:[];
+ return[...live,...sample]
+}
+function vCoach(){
+ const C=clients(),att=C.filter(c=>c.flag);
+ const avg=C.length?Math.round(C.reduce((a,c)=>a+c.comp,0)/C.length):0;
+ const q=S.q.toLowerCase();
+ const list=C.filter(c=>(S.filter==='All'||(S.filter==='Needs attention'&&c.flag)||(S.filter==='On track'&&!c.flag))&&(!q||String(c.name).toLowerCase().includes(q)||String(c.goal).toLowerCase().includes(q)));
+ const sel=C.find(c=>c.id===S.coachSel)||C[0];
+ $('#v-coach').innerHTML=`
+ <div class="head"><div><h1>Your riders</h1><p>${C.length?`${att.length} need your attention. Tap a rider to review, adjust and send feedback.`:'No riders yet.'}</p></div>
+  ${L.on?`<div class="row"><button class="btn" data-act="samples">${S.samples?'Hide sample riders':'Show sample riders'}</button><button class="btn pri" data-act="mine">My own rider screens</button></div>`:''}</div>
+ <div class="grid g4 kpi">
+  <div class="card"><div class="lbl">Active riders</div><div class="big">${C.length}</div></div>
+  <div class="card"><div class="lbl">Need attention</div><div class="big gt">${att.length}</div></div>
+  <div class="card"><div class="lbl">Average completion</div><div class="big">${C.length?avg+'%':'–'}</div></div>
+  <div class="card"><div class="lbl">Intakes to review</div><div class="big">${C.filter(c=>c.flag==='New intake to review').length}</div></div>
+ </div>
+ ${C.length?`<div class="coachgrid" style="margin-top:16px">
+  <div class="card">
+   <div class="row" style="justify-content:space-between;margin-bottom:10px"><div class="chips">${['All','Needs attention','On track'].map(f=>`<button data-filter="${f}" aria-pressed="${S.filter===f}">${f}</button>`).join('')}</div><input id="q" type="search" placeholder="Search riders or goals" value="${esc(S.q)}" style="max-width:260px"></div>
+   <table class="r stack"><thead><tr><th>Rider</th><th>Goal</th><th>Phase</th><th>Completion</th><th>Form</th><th>Status</th></tr></thead><tbody>
+   ${list.map(c=>`<tr data-cid="${esc(c.id)}" aria-selected="${c.id===sel.id}" tabindex="0"><td><b style="font-weight:500">${esc(c.name)}</b>${c.sample||c.id==='demo'?' <span class="note">sample</span>':''}<div class="note">Last ride ${esc(c.last)}</div></td><td>${esc(c.goal)}</td><td>${esc(c.phase)}</td><td><div class="meter" style="width:80px;display:inline-block;vertical-align:middle"><span style="width:${c.comp}%"></span></div> ${c.comp}%</td><td>${c.form>0?'+':''}${c.form}</td><td>${c.flag?`<span class="pill warn">${esc(c.flag)}</span>`:'<span class="pill">On track</span>'}</td></tr>`).join('')||'<tr><td colspan="6">No riders match.</td></tr>'}
+   </tbody></table>
+   <p class="note">Form is fitness minus fatigue. Below −20 means the rider needs rest.</p>
+  </div>
+  <div class="card" id="detail">${sel.sample?otherDetail(sel):riderDetail(sel)}</div>
+ </div>`:`<div class="card" style="margin-top:16px"><h3>Invite your first rider</h3><ul class="l" style="margin-top:12px"><li>Send riders the link to this website. They sign in with their email, fill in the intake and appear here.</li><li>Each rider sees only their own data. You see everyone.</li><li>To try it yourself first, open <a href="#intake" data-act="mine">your own rider screens</a> and fill in the intake.</li></ul></div>`}`;
+}
+function riderDetail(row){
+ const X=row.X;
+ if(!X)return`<h2>${esc(row.name)}</h2><p class="note">This rider has not submitted the intake yet.</p>`;
+ const{I,A,c,P}=X,st=row.st,W=P.weeks[X.cw];
+ return`<div class="lbl">${c.approved?'Plan approved':'New intake'} · ${esc(I.goal)}</div><h2 style="margin:4px 0 8px">${esc(I.name)}</h2>
+ <p class="note">${esc(I.event||'No event set')} on ${fmt(P.ev)} · ${A.wkg.toFixed(2)} W/kg · ${A.lvl} · readiness ${A.score}${I.email?' · '+esc(I.email):''}</p>
+ ${A.flags.map(f=>`<div class="msg" style="margin:10px 0;padding:10px 12px;font-size:14px">${esc(f)}</div>`).join('')}
+ ${st.estFtp?`<p class="note">Best 20 minutes in the last 6 weeks suggests FTP ${st.estFtp} W. <button class="btn" style="min-height:36px;padding:0 12px" data-act="useftp" data-v="${st.estFtp}">Use it</button></p>`:''}
+ <label class="f" style="margin-top:12px">FTP (watts)<input id="c-ftp" type="number" value="${I.ftp}"></label>
+ <label class="f" style="margin-top:12px">Weekly load <span id="c-loadv">${c.load||100}% of plan</span><input id="c-load" type="range" min="70" max="120" step="5" value="${c.load||100}"></label>
+ <div class="note" style="margin:4px 0 12px">This week: ${hm(W.min)} · ${W.tss} TSS</div>
+ <label class="f">Feedback to rider<textarea id="c-msg" placeholder="Great first weeks. Let's book a bike fit before long rides go over 3 hours.">${esc(c.msg||'')}</textarea></label>
+ <div class="row" style="margin-top:14px"><button class="btn pri" data-act="approve">${c.approved?'Plan approved ✓':'Approve plan'}</button><button class="btn" data-act="sendmsg">Send feedback</button><button class="btn" data-act="open">Open rider screens</button></div>`;
+}
+function otherDetail(c){
+ return`<div class="lbl">${esc(c.goal)} · ${esc(c.phase)}</div><h2 style="margin:4px 0 8px">${esc(c.name)}</h2>
+ <div class="grid g2" style="gap:10px;margin:10px 0"><div><div class="lbl">Completion</div><div class="big" style="font-size:34px">${c.comp}%</div></div><div><div class="lbl">Form</div><div class="big" style="font-size:34px">${c.form>0?'+':''}${c.form}</div></div></div>
+ ${c.flag?`<div class="msg" style="padding:10px 12px;font-size:14px">${esc(c.flag)}: ${esc({'Missed sessions':'Suggest moving key sessions to weekends.','Fatigue high':'Swap Thursday VO2 for a recovery spin.','FTP test due':'Schedule ramp test this weekend.'}[c.flag]||'')}</div>`:''}
+ <label class="f" style="margin-top:12px">Private note<textarea id="c-note" data-cid="${c.id}">${esc(S.notes[c.id]||'')}</textarea></label>
+ <div class="row" style="margin-top:14px"><button class="btn pri" data-act="savenote" data-cid="${c.id}">Save note</button></div>
+ <p class="note">Sample rider for the demo.</p>`;
+}
+
+/* ---------- router ---------- */
+const VIEWS={intake:vIntake,assessment:vAssessment,plan:vPlan,review:vReview,connect:vConnect,coach:vCoach};
+function route(){
+ for(const k in VIEWS)$('#v-'+k).hidden=true;
+ $('#v-loading').hidden=!L.loading;$('#v-login').hidden=!L.login;
+ if(L.loading||L.login){$('#banner').hidden=true;$('#steps').innerHTML='';$('#asCoach').hidden=$('#asClient').hidden=$('#signOut').hidden=true;return}
+ let r=location.hash.slice(1);
+ if(L.on&&!L.owner){VR=L.me;if(r==='coach')r='plan'}
+ if(!VIEWS[r])r=L.on&&L.owner?'coach':'plan';
+ const X=r==='coach'?null:ctx(VR);
+ if(r!=='coach'&&!X)r='intake';
+ nav(r,X);
+ $('#v-'+r).hidden=false;VIEWS[r](X);save();
+}
+let pending=false;
+function refresh(){const a=document.activeElement;if(a&&a.matches?.('input:not([type=range]),textarea,select')&&a.id!=='q'){pending=true;return}route()}
+document.addEventListener('focusout',()=>setTimeout(()=>{if(pending&&!document.activeElement?.matches?.('input,textarea,select')){pending=false;route()}},0));
+const go=r=>{if(location.hash==='#'+r)route();else location.hash=r};
+
+/* ---------- events ---------- */
+$('#asClient').addEventListener('click',()=>{if(L.on)VR=S.coachSel&&getRec(S.coachSel)?VR:L.me;go('plan')});
+$('#asCoach').addEventListener('click',()=>go('coach'));
+const fsAll=()=>[...document.querySelectorAll('#intakeForm fieldset')];
+$('#back').addEventListener('click',()=>{S.step=Math.max(0,S.step-1);vIntake();save()});
+$('#next').addEventListener('click',()=>{
+ if(S.step<fsAll().length-1){S.step++;vIntake();save();window.scrollTo({top:0,behavior:'smooth'});return}
+ const I=formIntake();
+ const miss=[['name',0,'your name'],['weight',0,'your weight'],['ftp',3,'an FTP estimate'],['maxhr',3,'your max heart rate']].find(([k])=>!String(I[k]??'').trim());
+ if(miss){S.step=miss[1];vIntake();toast(`Please add ${miss[2]}.`);return}
+ const r=getRec(VR);
+ if(VR==='demo'){S.demo.submitted=true;S.demoCoach.approved=false;S.demo.done=null}
+ else writeRec(VR,r?{intake:I,submitted:true,submittedAt:new Date().toISOString()}:{intake:I,submitted:true,submittedAt:new Date().toISOString(),planStart:ymd(monday(today)),done:{},rides:[],conn:{}});
+ if(VR!=='demo')delete S.drafts[VR];
+ S.step=0;S.sel=null;toast('Intake sent. Your assessment and plan are ready.');go('assessment');
+});
+document.addEventListener('input',e=>{
+ const t=e.target;
+ if(t.dataset.k){const I=formIntake();I[t.dataset.k]=t.type==='number'?(t.value===''?'':+t.value):t.value;save()}
+ if(t.dataset.day){formIntake().days[+t.dataset.day]=+t.value;save()}
+ if(t.id==='q'){S.q=t.value;const p=t.selectionStart;vCoach();const q=$('#q');if(q){q.focus();q.setSelectionRange(p,p)}}
+ if(t.id==='c-load')$('#c-loadv').textContent=t.value+'% of plan';
+});
+const selId=()=>{const C=clients();return(C.find(c=>c.id===S.coachSel)||C[0])?.id};
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.id==='c-ftp'&&+t.value>50){writeCoach(selId(),{ftp:+t.value});toast(`FTP set to ${t.value} W. Zones and targets updated.`)}
+ if(t.id==='c-load')writeCoach(selId(),{load:+t.value});
+ if(t.id==='file'&&t.files.length)readFiles(t.files);
+});
+async function readFiles(files){
+ const out=[],bad=[];
+ for(const f of files){try{out.push(/\.fit$/i.test(f.name)?summarize(parseFit(await f.arrayBuffer()),f.name.replace(/\.fit$/i,'')):parseTrack(await f.text(),f.name))}catch(err){bad.push(`${f.name}: ${err.message}`)}}
+ if(out.length){addRides(out);toast(`${out.length} ride${out.length>1?'s':''} added${bad.length?`, ${bad.length} skipped`:''}.`)}
+ else toast(bad[0]?`Could not read ${bad[0]}. Use FIT, GPX or TCX.`:'No rides found.');
+}
+document.addEventListener('dragover',e=>{if(e.target.closest?.('#drop')){e.preventDefault()}});
+document.addEventListener('drop',e=>{if(e.target.closest?.('#drop')&&mine()){e.preventDefault();readFiles(e.dataTransfer.files)}});
+document.addEventListener('submit',e=>{
+ if(e.target.id!=='logForm')return;e.preventDefault();
+ const min=+$('#lg-min').value,date=$('#lg-date').value;if(!min||!date){toast('Add a date and minutes.');return}
+ addRides([{id:'m'+Date.now(),date,name:$('#lg-name').value.trim()||'Ride',min,km:+$('#lg-km').value||0,w:+$('#lg-w').value||0,np:0,hr:0,best:{},src:'manual'}]);toast('Ride added.');
+});
+document.addEventListener('click',e=>{
+ if(e.target.id==='toLogin'){e.preventDefault();L.login=true;route();return}
+ const b=e.target.closest('button,tr[data-cid],a[data-act]');if(!b)return;
+ const a=b.dataset.act,X=VIEWS&&ctx(VR);
+ if(b.dataset.wk!=null){S.sel={w:+b.dataset.wk,d:S.sel.d};route()}
+ else if(b.dataset.day2!=null){S.sel.d=+b.dataset.day2;route();if(innerWidth<760)window.scrollTo({top:0,behavior:'smooth'})}
+ else if(a==='pw'){S.sel.w--;route()}
+ else if(a==='nw'){S.sel.w++;route()}
+ else if(a==='tw'){S.sel=null;route()}
+ else if(a==='done'&&X){const k=S.sel.w+'-'+S.sel.d,d={...X.done};d[k]?delete d[k]:d[k]=1;writeRec(VR,{done:d});toast(d[k]?'Nice work. Logged to your plan.':'Marked as not done.')}
+ else if(a==='zwo'&&X){const x=X.P.weeks[S.sel.w].days[S.sel.d];download(zwo(x,`${LIB[x.t].n} · ${ymd(x.date)}`),`made-moments-${x.key}-${x.t}.zwo`);toast('Workout file downloaded. Import it in Zwift or MyWhoosh.')}
+ else if(b.dataset.del){const r=getRec(VR);writeRec(VR,{rides:(r.rides||[]).filter(x=>x.id!==b.dataset.del)});toast('Ride removed.')}
+ else if(b.dataset.filter){S.filter=b.dataset.filter;vCoach();save()}
+ else if(b.dataset.cid&&b.tagName==='TR'){S.coachSel=b.dataset.cid;vCoach();save()}
+ else if(a==='samples'){S.samples=!S.samples;route()}
+ else if(a==='mine'){e.preventDefault();VR=L.on?L.me:'demo';S.sel=null;go(getRec(VR)?.submitted?'plan':'intake')}
+ else if(a==='open'){VR=selId();S.sel=null;go('assessment')}
+ else if(a==='approve'){writeCoach(selId(),{approved:true});toast('Plan approved. Your rider can see it now.')}
+ else if(a==='useftp'){writeCoach(selId(),{ftp:+b.dataset.v});toast(`FTP set to ${b.dataset.v} W.`)}
+ else if(a==='sendmsg'){const m=$('#c-msg').value.trim();if(!m){toast('Write a message first.');return}writeCoach(selId(),{msg:m,msgAt:new Date().toISOString()});toast('Feedback sent. It shows on the rider’s review page.')}
+ else if(a==='savenote'){S.notes[b.dataset.cid]=$('#c-note').value;save();toast('Note saved.')}
+});
+document.addEventListener('keydown',e=>{const r=e.target.closest?.('tr[data-cid]');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();r.click()}});
+addEventListener('hashchange',route);
+
+/* ---------- boot ---------- */
+async function loadAll(){
+ if(L.owner){
+  const[r,c]=await Promise.all([L.sb.from('riders').select('id,data'),L.sb.from('coach_notes').select('rider_id,data')]);
+  if(r.error||c.error)throw r.error||c.error;
+  L.riders=Object.fromEntries(r.data.map(x=>[x.id,x.data]));L.coach=Object.fromEntries(c.data.map(x=>[x.rider_id,x.data]));
+ }else{
+  const[r,c]=await Promise.all([L.sb.from('riders').select('id,data').eq('id',L.me).maybeSingle(),L.sb.from('coach_notes').select('rider_id,data').eq('rider_id',L.me).maybeSingle()]);
+  if(r.error)throw r.error;
+  L.riders=r.data?{[L.me]:r.data.data}:{};L.coach=c.data?{[L.me]:c.data.data}:{};
+ }
+}
+async function start(session){
+ L.me=session.user.id;L.email=session.user.email;
+ const{data:co}=await L.sb.from('coaches').select('user_id').eq('user_id',L.me).maybeSingle();
+ L.owner=!!co;
+ try{await loadAll()}catch(e){console.warn(e);L.err='Could not load your data. Refresh to try again.'}
+ L.on=true;L.loading=false;L.login=false;VR=L.me;route();
+ setInterval(()=>{if(document.visibilityState==='visible'&&!document.activeElement?.matches?.('input,textarea,select'))loadAll().then(refresh).catch(()=>{})},60000);
+}
+const CFG=window.MM_CONFIG||{};
+if(!CFG.supabaseUrl||!CFG.supabaseAnonKey||!window.supabase){L.loading=false;VR='demo';route()}
+else{
+ L.sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey);
+ L.sb.auth.getSession().then(({data})=>{if(data.session)start(data.session);else{L.loading=false;L.login=true;route()}});
+ L.sb.auth.onAuthStateChange((ev,session)=>{if(ev==='SIGNED_IN'&&session&&!L.on)start(session);if(ev==='SIGNED_OUT')location.reload()});
+}
+$('#loginForm').addEventListener('submit',async e=>{
+ e.preventDefault();const email=$('#loginEmail').value.trim();if(!email)return;
+ const b=$('#loginBtn');b.disabled=true;
+ const{error}=await L.sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});
+ b.disabled=false;
+ $('#loginMsg').textContent=error?'Could not send the link: '+error.message:'Check your email for a sign-in link. You can close this tab.';
+});
+$('#demoBtn').addEventListener('click',()=>{L.login=false;VR='demo';go('plan')});
+$('#signOut').addEventListener('click',()=>L.sb?.auth.signOut());
+}
+</script>
+</body>
+</html>

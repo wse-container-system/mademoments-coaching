@@ -30,6 +30,13 @@ as $$
   select exists (select 1 from public.coaches where user_id = auth.uid());
 $$;
 
+-- Let signed-in users reach these tables through the API (RLS below still limits rows).
+grant usage on schema public to authenticated;
+grant select on public.coaches to authenticated;
+grant select, insert, update, delete on public.riders to authenticated;
+grant select, insert, update, delete on public.coach_notes to authenticated;
+grant execute on function public.is_coach() to authenticated;
+
 alter table public.coaches enable row level security;
 alter table public.riders enable row level security;
 alter table public.coach_notes enable row level security;

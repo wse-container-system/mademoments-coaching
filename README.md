@@ -43,5 +43,14 @@ Send them the website address. They sign in with their email, fill in the intake
 - Supabase's built-in email sends a small number of sign-in emails per hour. For more riders,
   add a free email provider under **Authentication > SMTP Settings**.
 
-## Not included yet
-Strava and Garmin automatic sync (see the plan for why). Riders upload ride files instead.
+## Direct ride connections (Strava, and Garmin through Intervals.icu)
+Riders press Connect on the **Rides & apps** page. Their recent rides copy in, and new ones sync
+each time they open the site (or with **Sync now**).
+
+- `supabase/functions/rides-sync` is a small Supabase Edge Function that holds the app secrets,
+  swaps the sign-in code for access keys, and copies rides into the rider's record.
+- Keys are stored in the `connections` table (bottom of `schema.sql`), which no browser can read.
+- Edge Function secrets: `STRAVA_CLIENT_ID`, `STRAVA_CLIENT_SECRET`, `ICU_CLIENT_ID`, `ICU_CLIENT_SECRET`.
+- Public client ids go in `config.js` (`stravaClientId`, `icuClientId`). Empty means the button shows "Coming very soon".
+- Strava app (strava.com/settings/api): callback domain = the site's domain. New apps allow 10 riders; more needs Strava's review.
+- Intervals.icu app (intervals.icu/oauth/apply): redirect URI = the site address with a trailing slash. Works once approved.

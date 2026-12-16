@@ -389,7 +389,7 @@ function ctx(id){
  const byDate={};rides.forEach(x=>{(byDate[x.date]=byDate[x.date]||[]).push(x)});
  let done=r.done||{};
  if(id==='demo'&&!S.demo.done){const d={},miss=new Set(['1-2','1-3','2-4']);P.weeks.forEach(W=>W.days.forEach(x=>{if(x.t!=='rest'&&x.key<TODAY&&!miss.has(x.w+'-'+x.d))d[x.w+'-'+x.d]=1}));S.demo.done=done=d}
- return{id,r,c,I,A,P,start,cur,cw:Math.max(0,Math.min(cur,P.N-1)),rides,byDate,done,demo:id==='demo'}
+ return{id,r,c,I,A,P,start,cur,cw:Math.max(0,Math.min(cur,P.N-1)),rides,byDate,done,conn:r.conn||{},demo:id==='demo'}
 }
 const rideMin=(X,x)=>(X.byDate[x.key]||[]).reduce((a,b)=>a+(+b.min||0),0);
 const isDone=(X,x)=>x.t!=='rest'&&(!!X.done[x.w+'-'+x.d]||rideMin(X,x)>=x.min*.5);
@@ -631,7 +631,7 @@ function vReview(X){
   <div class="card"><h3>Best power${X.demo?', this block vs last':', last 6 weeks'}</h3><p class="note">${X.demo?'Gold = this block, sand = last block':'From uploaded ride files with power'}</p>
    ${pts.some(p=>p[1])?`<div class="pc" style="margin-top:12px;grid-template-columns:repeat(4,minmax(0,1fr))">${pts.map(([n,v,o])=>`<div><div class="c">${o?`<span style="height:${o/mx*100}%;background:var(--sand)"></span>`:''}<span style="height:${v/mx*100}%;background:var(--gold)"></span></div><b>${v?v+' W':'–'}</b><small>${n}</small></div>`).join('')}</div>`:'<p class="note" style="margin-top:12px">Upload a GPX or TCX file with power data to see your best efforts here.</p>'}</div>
  </div>
- ${!X.demo&&ridesList.length?`<div class="card" style="margin-top:16px"><h3>Latest rides</h3>${ridesList.map(r=>`<div class="tg"><div><b style="font-weight:500">${esc(r.name)}</b><div class="note">${esc(fmt(parse(r.date)||today))} · ${hm(r.min)}${r.km?` · ${r.km} km`:''}${r.w?` · ${r.w} W avg`:''}${r.hr?` · ${r.hr} bpm`:''}</div></div><span class="pill">${esc({strava:'Strava',file:'File',manual:'Logged'}[r.src]||'Ride')}</span></div>`).join('')}</div>`:''}
+ ${!X.demo&&ridesList.length?`<div class="card" style="margin-top:16px"><h3>Latest rides</h3>${ridesList.map(r=>`<div class="tg"><div><b style="font-weight:500">${esc(r.name)}</b><div class="note">${esc(fmt(parse(r.date)||today))} · ${hm(r.min)}${r.km?` · ${r.km} km`:''}${r.w?` · ${r.w} W avg`:''}${r.hr?` · ${r.hr} bpm`:''}</div></div><span class="pill">${esc({strava:'Strava',icu:'Garmin',file:'File',manual:'Logged'}[r.src]||'Ride')}</span></div>`).join('')}</div>`:''}
  <div class="grid g3" style="margin-top:16px">
   <div class="card"><h3>Going well</h3><ul class="l">${good.map(x=>`<li>${esc(x)}</li>`).join('')||'<li>Log a few rides and this fills in.</li>'}</ul></div>
   <div class="card"><h3>Work on next</h3><ul class="l imp">${imp.map(x=>`<li>${esc(x)}</li>`).join('')||'<li>Nothing urgent. Keep going.</li>'}</ul></div>
@@ -649,8 +649,8 @@ function vConnect(X){
    <p class="note" style="margin:0">FIT, GPX or TCX files from Garmin, Wahoo, Zwift, MyWhoosh or Strava. Power, heart rate and distance are read from the file.</p>
    <label class="btn pri" for="file" style="justify-content:center">Choose files</label><input id="file" type="file" accept=".fit,.gpx,.tcx" multiple hidden ${mine()?'':'disabled'}>
    <div id="drop" class="note" style="border:1px dashed light-dark(#d9cbb2,#4a4236);border-radius:12px;padding:14px;text-align:center">or drop files here</div></div>
-  <div class="card app"><div class="row"><span class="ic">S</span><b>Strava and Garmin sync</b></div>
-   <p class="note" style="margin:0">Coming later. For now, upload the ride file. From Strava: open the ride, ⋯ menu, Export Original. From Garmin Connect: ride, gear menu, Export Original (unzip it first).</p></div>
+  ${connCard(X,'strava')}
+  ${connCard(X,'icu')}
   <div class="card app"><div class="row"><span class="ic">+</span><b>Log a ride</b></div>
    <form id="logForm" class="grid" style="gap:10px">
     <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
@@ -661,7 +661,7 @@ function vConnect(X){
     <label class="f">Name<input id="lg-name" placeholder="Saturday group ride"></label>
     <button class="btn pri" ${mine()?'':'disabled'}>Add ride</button></form></div>
  </div>
- <div class="card" style="margin-top:16px"><h3>Your rides</h3>${X.rides.length?X.rides.slice(0,20).map(x=>`<div class="tg"><div><b style="font-weight:500">${esc(x.name)}</b><div class="note">${esc(fmt(parse(x.date)||today))} · ${hm(x.min)}${x.km?` · ${x.km} km`:''}${x.w?` · ${x.w} W avg`:''}${x.np?` · ${x.np} W NP`:''}${x.hr?` · ${x.hr} bpm`:''}</div></div><div class="row"><span class="pill">${esc({strava:'Strava',file:'File',manual:'Logged'}[x.src]||'Ride')}</span>${mine()?`<button class="btn" style="min-height:36px;padding:0 12px" data-del="${esc(x.id)}" aria-label="Remove ride">Remove</button>`:''}</div></div>`).join(''):'<p class="note">No rides yet. Your first upload shows up here and on your plan.</p>'}</div>
+ <div class="card" style="margin-top:16px"><h3>Your rides</h3>${X.rides.length?X.rides.slice(0,20).map(x=>`<div class="tg"><div><b style="font-weight:500">${esc(x.name)}</b><div class="note">${esc(fmt(parse(x.date)||today))} · ${hm(x.min)}${x.km?` · ${x.km} km`:''}${x.w?` · ${x.w} W avg`:''}${x.np?` · ${x.np} W NP`:''}${x.hr?` · ${x.hr} bpm`:''}</div></div><div class="row"><span class="pill">${esc({strava:'Strava',icu:'Garmin',file:'File',manual:'Logged'}[x.src]||'Ride')}</span>${mine()?`<button class="btn" style="min-height:36px;padding:0 12px" data-del="${esc(x.id)}" aria-label="Remove ride">Remove</button>`:''}</div></div>`).join(''):'<p class="note">No rides yet. Your first upload shows up here and on your plan.</p>'}</div>
  `;
 }
 
@@ -813,11 +813,59 @@ document.addEventListener('click',e=>{
  else if(a==='approve'){writeCoach(selId(),{approved:true});toast('Plan approved. Your rider can see it now.')}
  else if(a==='useftp'){writeCoach(selId(),{ftp:+b.dataset.v});toast(`FTP set to ${b.dataset.v} W.`)}
  else if(a==='sendmsg'){const m=$('#c-msg').value.trim();if(!m){toast('Write a message first.');return}writeCoach(selId(),{msg:m,msgAt:new Date().toISOString()});toast('Feedback sent. It shows on the rider’s review page.')}
+ else if(a==='connect'){connectStart(b.dataset.p)}
+ else if(a==='disconnect'){b.disabled=true;ridesFn({action:'disconnect',provider:b.dataset.p}).then(()=>loadAll()).then(()=>{refresh();toast('Disconnected.')}).catch(e=>{b.disabled=false;toast(e.message)})}
+ else if(a==='sync'){b.disabled=true;toast('Syncing…');ridesFn({action:'sync'}).then(async r=>{await loadAll();refresh();toast(r.errors?.length?'Sync problem: '+r.errors.join('; '):`${r.added} new ride${r.added===1?'':'s'}.`)}).catch(e=>{b.disabled=false;toast(e.message)})}
  else if(a==='savenote'){S.notes[b.dataset.cid]=$('#c-note').value;save();toast('Note saved.')}
 });
 document.addEventListener('keydown',e=>{const r=e.target.closest?.('tr[data-cid]');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();r.click()}});
 addEventListener('hashchange',route);
 
+
+/* ---------- Strava and Intervals.icu (Garmin) connections ---------- */
+const SVC={strava:{n:'Strava',ic:'S',id:()=>CFG.stravaClientId,
+  how:'Your Strava rides copy in automatically, including rides from Garmin, Wahoo or Zwift that already go to Strava.',
+  url:(st)=>`https://www.strava.com/oauth/authorize?client_id=${encodeURIComponent(CFG.stravaClientId)}&response_type=code&approval_prompt=auto&scope=read,activity:read_all&redirect_uri=${encodeURIComponent(location.origin+'/')}&state=${st}`},
+ icu:{n:'Garmin (via Intervals.icu)',ic:'G',id:()=>CFG.icuClientId,
+  how:'Garmin only shares rides with approved partners, so we use free Intervals.icu as the bridge. Once: create a free account at intervals.icu and connect Garmin Connect there. Then press Connect here.',
+  url:(st)=>`https://intervals.icu/oauth/authorize?client_id=${encodeURIComponent(CFG.icuClientId)}&scope=ACTIVITY:READ&redirect_uri=${encodeURIComponent(location.origin+'/')}&state=${st}`}};
+function connCard(X,p){
+ const v=SVC[p],c=(X.conn||{})[p]||{},on=!X.demo&&c.on,ready=!!v.id()&&L.on&&mine();
+ const when=c.at?`Last synced ${new Date(c.at).toLocaleString([], {dateStyle:'medium',timeStyle:'short'})}.`:'';
+ return `<div class="card app"><div class="row"><span class="ic">${v.ic}</span><b>${esc(v.n)}</b>${on?'<span class="pill">Connected</span>':''}</div>
+  <p class="note" style="margin:0">${esc(v.how)}${on&&when?' '+esc(when):''}${on&&c.err?' <b>Last sync failed:</b> '+esc(c.err):''}</p>
+  ${X.demo?'<p class="note" style="margin:0">Sign in to connect your own account.</p>':
+   !v.id()?'<p class="note" style="margin:0">Coming very soon.</p>':
+   on?`<div class="row"><button class="btn pri" data-act="sync" ${ready?'':'disabled'}>Sync now</button><button class="btn" data-act="disconnect" data-p="${p}" ${ready?'':'disabled'}>Disconnect</button></div>`:
+   `<button class="btn pri" data-act="connect" data-p="${p}" ${ready?'':'disabled'}>Connect ${p==='strava'?'with Strava':'Intervals.icu'}</button>`}</div>`
+}
+async function ridesFn(body){
+ const{data,error}=await L.sb.functions.invoke('rides-sync',{body});
+ if(error){let m=error.message;try{m=(await error.context.json()).error||m}catch{}throw new Error(m)}
+ if(data?.error)throw new Error(data.error);
+ return data
+}
+function connectStart(p){
+ const st=p+'.'+crypto.getRandomValues(new Uint32Array(2)).join('');
+ sessionStorage.setItem('mmState',st);location.href=SVC[p].url(st)
+}
+async function connectReturn(){
+ const q=new URLSearchParams(location.search),st=q.get('state');
+ if(!st||!/^(strava|icu)\./.test(st))return;
+ history.replaceState(null,'',location.pathname+'#connect');
+ const p=st.split('.')[0];
+ if(st!==sessionStorage.getItem('mmState')){toast('That connection link expired. Please press Connect again.');return}
+ sessionStorage.removeItem('mmState');
+ if(!q.get('code')){toast(`${SVC[p].n} was not connected.`);return}
+ toast(`Connecting ${SVC[p].n}…`);
+ try{const r=await ridesFn({action:'connect',provider:p,code:q.get('code')});await loadAll();refresh();toast(`${SVC[p].n} connected. ${r.added} ride${r.added===1?'':'s'} added.`)}
+ catch(e){toast(`Could not connect ${SVC[p].n}: ${e.message}`)}
+}
+async function autoSync(){
+ const c=getRec(L.me)?.conn||{};const on=Object.values(c).filter(x=>x&&x.on);
+ if(!on.length||on.every(x=>x.at&&Date.now()-Date.parse(x.at)<3600e3))return;
+ try{const r=await ridesFn({action:'sync'});if(r.added){await loadAll();refresh();toast(`${r.added} new ride${r.added===1?'':'s'} synced.`)}}catch(e){console.warn(e)}
+}
 /* ---------- boot ---------- */
 async function loadAll(){
  if(L.owner){
@@ -836,6 +884,7 @@ async function start(session){
  L.owner=!!co;
  try{await loadAll()}catch(e){console.warn(e);L.err='Could not load your data. Refresh to try again.'}
  L.on=true;L.loading=false;L.login=false;VR=L.me;route();
+ await connectReturn();if(!L.owner)autoSync();
  setInterval(()=>{if(document.visibilityState==='visible'&&!document.activeElement?.matches?.('input,textarea,select'))loadAll().then(refresh).catch(()=>{})},60000);
 }
 const CFG=window.MM_CONFIG||{};

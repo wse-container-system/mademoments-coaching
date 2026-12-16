@@ -72,3 +72,19 @@ create policy "coach writes notes" on public.coach_notes
 -- AFTER you have signed in to the website once with your own email,
 -- make yourself the coach (change the email, then run just this line):
 -- insert into public.coaches (user_id) select id from auth.users where email = 'you@example.com';
+
+-- ---------- Strava and Intervals.icu connections (run once) ----------
+-- Holds each rider's access keys for the services they connect. No policies: only the
+-- rides-sync function (which uses the server key) can read or write this table.
+create table if not exists public.connections (
+  user_id uuid not null references auth.users (id) on delete cascade,
+  provider text not null check (provider in ('strava', 'icu')),
+  access_token text not null,
+  refresh_token text,
+  expires_at bigint,
+  athlete_id text,
+  last_sync timestamptz,
+  primary key (user_id, provider)
+);
+alter table public.connections enable row level security;
+revoke all on public.connections from anon, authenticated;

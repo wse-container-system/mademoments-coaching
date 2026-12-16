@@ -510,7 +510,7 @@ const firstName=n=>esc(String(n||'').trim().split(/\s+/)[0]||'Rider');
 /* ---------- views ---------- */
 const ROUTES=[['intake','Intake'],['assessment','Assessment'],['plan','Plan'],['review','Review'],['connect','Rides & apps']];
 function nav(r,X){
- const coach=r==='coach',canCoach=!L.on||L.owner;
+ const coach=r==='coach',canCoach=L.on&&L.owner;
  $('#asCoach').hidden=!canCoach;$('#asClient').hidden=!canCoach;$('#signOut').hidden=!L.on;
  $('#asClient').setAttribute('aria-pressed',!coach);$('#asCoach').setAttribute('aria-pressed',coach);
  const sub=!!X;
@@ -738,6 +738,7 @@ function route(){
  if(L.loading||L.login){$('#banner').hidden=true;$('#steps').innerHTML='';$('#asCoach').hidden=$('#asClient').hidden=$('#signOut').hidden=true;return}
  let r=location.hash.slice(1);
  if(L.on&&!L.owner){VR=L.me;if(r==='coach')r='plan'}
+ if(!(L.on&&L.owner)&&r==='coach')r='plan';
  if(!VIEWS[r])r=L.on&&L.owner?'coach':'plan';
  const X=r==='coach'?null:ctx(VR);
  if(r!=='coach'&&!X)r='intake';
